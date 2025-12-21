@@ -9,8 +9,10 @@ def init_layout_theme():
             "margin": [4, 2, 4, 2],
             "font": "Source Code Pro Medium",
             "font_size": 10,
-            "border_focus": "#bd93f9",
-            "border_normal": "#555555"
+            # "border_focus": "#bd93f9",
+            # "border_normal": "#555555"
+            "border_focus": "#50f0b0",
+            "border_normal": "#999999"
             }
 
 
@@ -22,9 +24,11 @@ layouts = [
     layout.Columns(num_columns=3, insert_position=1
         ,margin=[4, 2, 4, 2],
             border_width=3,
-            border_focus="#bd93f9",
-            # border_focus="#50f0b0",
-            border_normal="#20b090"
+            # border_focus="#bd93f9",
+            ## border_focus="#50f0b0",
+            # border_normal="#20b090"
+            border_focus="#50f0b0",
+            border_normal="#999999"
     ),
     # layout.Max(**layout_theme),
     # layout.Stack(num_stacks=2),
