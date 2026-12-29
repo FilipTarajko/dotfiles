@@ -1,1 +1,8 @@
 **/__pycache__/
+
+# From ~/.claude only the plugin belongs here. Had ~/.claude been linked whole to this repo
+# (stow . run before install.sh), Claude Code's login, history and settings would be in it.
+/.claude/*
+!/.claude/skills/
+/.claude/skills/*
+!/.claude/skills/ftpersonal/

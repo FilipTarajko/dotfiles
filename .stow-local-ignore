@@ -1,0 +1,21 @@
+# Files stow doesn't link. This file replaces stow's built-in list, so that list is
+# repeated here (from the GNU Stow manual), followed by this repo's own files.
+RCS
+.+,v
+CVS
+\.\#.+
+\.cvsignore
+\.svn
+_darcs
+\.hg
+\.git
+\.gitignore
+\.gitmodules
+.+~
+\#.*\#
+^/README.*
+^/LICENSE.*
+^/COPYING
+
+^/install\.sh
+^/\.stow-local-ignore
