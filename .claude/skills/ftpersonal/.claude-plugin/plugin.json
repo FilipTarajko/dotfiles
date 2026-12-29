@@ -1,0 +1,10 @@
+{
+  "$schema": "https://anthropic.com/claude-code/plugin.schema.json",
+  "name": "ftpersonal",
+  "version": "0.1.0",
+  "description": "Filip's personal hooks and skills",
+  "author": {
+    "name": "FilipTarajko",
+    "email": "76916685+FilipTarajko@users.noreply.github.com"
+  }
+}
