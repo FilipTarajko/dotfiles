@@ -29,7 +29,7 @@ keys = [
 
     # SUPER + SHIFT KEYS
     Key([mod, "shift"], "q", lazy.window.kill()),
-    Key([mod, "shift"], "r", lazy.restart()),
+    Key([mod, "shift"], "r", lazy.reload_config()),
 
     # QTILE LAYOUT KEYS
     Key([mod], "n", lazy.layout.normalize()),

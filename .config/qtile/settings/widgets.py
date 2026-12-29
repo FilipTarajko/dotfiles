@@ -154,9 +154,9 @@ def init_widgets_list(is_primary):
             foreground=colors[2],
             background=colors[1],
             mouse_callbacks={
-                "Button1": lambda: qtile.cmd_spawn("vivaldi \"https://calendar.google.com/calendar/\""),
-                "Button2": lambda: qtile.cmd_spawn("vivaldi --new-window \"https://calendar.google.com/calendar/\""),
-                "Button3": lambda: qtile.cmd_spawn("vivaldi --new-window \"https://calendar.google.com/calendar/\""),
+                "Button1": lambda: qtile.spawn("vivaldi \"https://calendar.google.com/calendar/\""),
+                "Button2": lambda: qtile.spawn("vivaldi --new-window \"https://calendar.google.com/calendar/\""),
+                "Button3": lambda: qtile.spawn("vivaldi --new-window \"https://calendar.google.com/calendar/\""),
             }
         ),
         init_edge_spacer()

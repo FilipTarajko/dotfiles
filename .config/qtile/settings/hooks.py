@@ -40,7 +40,7 @@ def assign_app_group(client):
         if wm_class in list(d.values())[i]:
             group = list(d.keys())[i]
             client.togroup(group)
-            client.group.cmd_toscreen(toggle=False)
+            client.group.toscreen(toggle=False)
 
 
 @hook.subscribe.client_new

@@ -36,7 +36,7 @@ SPOTIFY = "Spotify"
 
 from .theme import colors
 
-class Spotify(base.ThreadPoolText):
+class Spotify(base.BackgroundPoll):
     """
     A widget to interact with spotify via dbus.
     """
