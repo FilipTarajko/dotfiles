@@ -17,7 +17,7 @@ declare -A links=(
     ["WallpaperFlare"]="wallpaperflare.com"
 )
 
-choice=$(printf '%s\n' "${!links[@]}" | rofi -dmenu -i -p '')
+choice=$(printf '%s\n' "${!links[@]}" | rofi -dmenu -i -p '󰌹')
 
 # opens the link using default browser..
 # make sure you installed one :)

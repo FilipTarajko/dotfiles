@@ -1,6 +1,6 @@
 #!/bin/env bash
 
-message=("\uf011 : Shutdown\n\uf021 : Reboot\n\uf842 : Logout\n\uf7c9 : Lock\n\uf9b1 : Sleep")
+message=("\uf011 : Shutdown\n\uf021 : Reboot\n\U000f0343 : Logout\n\U000f033e : Lock\n\U000f04b2 : Sleep")
 
 # creates menu
 [[ -z "$DISPLAY" ]] && exit 1

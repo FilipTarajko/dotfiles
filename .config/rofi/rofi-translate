@@ -25,7 +25,7 @@ function main {
     esac
 
     # so this piece of s doesnt close
-    echo 
+    echo 󰊿
 
     # translates input
     result=$(translate "$input")
@@ -48,7 +48,7 @@ function main {
 input=$@
 
 if [[ -z $input ]]; then
-    echo -en "\0prompt\x1f\n"
+    echo -en "\0prompt\x1f󰊿\n"
     echo -en "\0message\x1fType sth for ffs\n"
 else
     main

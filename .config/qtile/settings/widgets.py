@@ -122,7 +122,7 @@ def init_widgets_list(is_primary):
         ),
         init_separator(),
         nerd_icon(
-            "",
+            "󰍺",
             colors[7]
         ),
         widget.CurrentLayout(
