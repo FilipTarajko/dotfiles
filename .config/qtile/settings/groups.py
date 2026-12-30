@@ -63,7 +63,10 @@ def assign_app_group(client):
     # files/thunar
     d[group_names[6]] = ['thunar']
 
-    wm_class = client.window.get_wm_class()[0]
+    wm_classes = client.window.get_wm_class()
+    if not wm_classes:  # some windows have no class
+        return
+    wm_class = wm_classes[0]
     for i in range(len(d)):
         if wm_class in list(d.values())[i]:
             group = list(d.keys())[i]
