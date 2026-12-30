@@ -13,7 +13,8 @@ Changes to `notify.sh` apply at once. Check with `claude plugin validate .`.
 
 ## Requirements (notify.sh)
 
-- `libnotify` (`notify-send`) and a running notification daemon (most desktops have one)
+- `libnotify` (`notify-send`) and a running notification daemon. Desktops like Plasma have one;
+  Qtile doesn't, so this repo's Qtile `autostart.sh` starts `xfce4-notifyd` (install it)
 - `glib2` (`gdbus`), to close notifications
 - `jq`, to tell sessions apart; without it notifications still work and say so in their text
 - `tmux` (optional), to show the session and window in the notification, and to switch to it on click
@@ -22,6 +23,10 @@ Changes to `notify.sh` apply at once. Check with `claude plugin validate .`.
   instead, since `focus_on_window_activation = 'smart'` would only mark the window urgent
 
 If notifications don't appear, check `$XDG_RUNTIME_DIR/claude-notify/errors.log`.
+
+If a hook "timed out after 5s", probably no notification daemon is running. Where Plasma is
+installed but not running, its D-Bus entry can make requests hang instead of failing at once.
+To check, run `notify-send test`.
 
 ## Going to the session
 
