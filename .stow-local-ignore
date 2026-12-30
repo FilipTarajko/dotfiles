@@ -19,3 +19,7 @@ _darcs
 
 ^/install\.sh
 ^/\.stow-local-ignore
+
+# From .claude only the plugin is linked: Claude Code may save this repo's own settings there
+^/\.claude/(?!skills(/|$)).+
+^/\.claude/skills/(?!ftpersonal(/|$)).+
