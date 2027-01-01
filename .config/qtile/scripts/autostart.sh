@@ -48,6 +48,10 @@ nm-applet &
 # start flameshot
 flameshot &
 
+# forward headphone media buttons to the most recently active player
+# (must start before any media player)
+playerctld daemon
+
 # start bluetooth
 bluetooth &
 
