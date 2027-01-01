@@ -24,7 +24,9 @@
 # SOFTWARE.
 
 from os import path
-from subprocess import run
+import asyncio
+from subprocess import DEVNULL, PIPE, run
+from libqtile.utils import create_task
 from typing import List
 
 from libqtile.group import _Group
@@ -40,6 +42,12 @@ from .theme import colors
 
 MUSIC_PLAYER = path.join(qtile_path, "scripts", "music-player")
 
+# D-Bus signals sent when a player changes track/status, or opens/closes
+PLAYER_SIGNALS = [
+    "type='signal',member='PropertiesChanged',path='/org/mpris/MediaPlayer2'",
+    "type='signal',member='NameOwnerChanged',arg0namespace='org.mpris.MediaPlayer2'",
+]
+
 class Spotify(base.BackgroundPoll):
     """
     A widget to interact with spotify via dbus.
@@ -47,7 +55,7 @@ class Spotify(base.BackgroundPoll):
     defaults = [
         ("play_icon", "󰐊", "icon to display when playing music"),
         ("pause_icon", "󰏤", "icon to display when music paused"),
-        ("update_interval", 0.5, "polling rate in seconds"),
+        ("update_interval", None, "only update when a player changes"),
         # ("format", "{icon} {artist}: {album} - {track}", "Spotify display format"),
         ("format", " {icon}  {artist}: {track}", "Spotify display format"),
     ]
@@ -118,6 +126,26 @@ class Spotify(base.BackgroundPoll):
                 spotify_group = self.qtile.groups_map[name]
                 spotify_group.toscreen()
                 break
+
+    def timer_setup(self) -> None:
+        self._task = create_task(self._refresh_on_change())
+
+    async def _refresh_on_change(self) -> None:
+        """Sleep until a player changes, then update the widget"""
+        while True:
+            monitor = await asyncio.create_subprocess_exec(
+                "dbus-monitor", "--session", "--profile", *PLAYER_SIGNALS, stdout=PIPE, stderr=DEVNULL
+            )
+            try:
+                await self.do_tick(requeue=False)
+                # wait for each update, so an older one can't overwrite a newer one
+                while await monitor.stdout.readline():
+                    await self.do_tick(requeue=False)
+            finally:
+                if monitor.returncode is None:
+                    monitor.terminate()
+            logger.warning("dbus-monitor exited, restarting it")
+            await asyncio.sleep(5)
 
     def poll(self) -> str: # type: ignore
         """Poll content for the text box"""
