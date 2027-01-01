@@ -4,6 +4,12 @@
 #   ./install.sh -n    only show what it would do
 set -euo pipefail
 
+# As root, this would link into root's home, or leave files owned by root in yours.
+if [ "$EUID" -eq 0 ]; then
+  echo "error: run this as your user, not as root. Nothing was changed." >&2
+  exit 1
+fi
+
 # Only -n is accepted: the steps before stow always set up $HOME for linking, so stow's other
 # options (-D to unlink, -t for another directory) would still change $HOME, or the wrong one.
 dry_run=false
@@ -67,6 +73,9 @@ EOF
   mkdir -p "$HOME/$d"
 done
 
+# Before the ~/.bashrc edit: on a conflict stow links nothing and the script stops here.
+stow "${stow_options[@]}" .
+
 # bash reads only ~/.bashrc; it must load .bashrc-personal (Arco's default .bashrc does).
 line='[[ -f ~/.bashrc-personal ]] && . ~/.bashrc-personal'
 if ! grep -qxF "$line" "$HOME/.bashrc" 2>/dev/null; then
@@ -77,5 +86,3 @@ if ! grep -qxF "$line" "$HOME/.bashrc" 2>/dev/null; then
     echo "added to ~/.bashrc: $line"
   fi
 fi
-
-stow "${stow_options[@]}" .

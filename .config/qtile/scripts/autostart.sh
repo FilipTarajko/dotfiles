@@ -5,7 +5,8 @@ killall -9 picom xfce4-power-manager ksuperkey dunst sxhkd eww
 
 # setup screen layout
 if [ "$HOSTNAME" = cachy ]; then
-  xrandr --output DisplayPort-0 --set TearFree on --output HDMI-A-1 --mode 2560x1440 --rate 74.92 --set TearFree on
+  xrandr --output DisplayPort-0 --set TearFree on
+  xrandr --output HDMI-A-1 --mode 2560x1440 --rate 74.92 --set TearFree on
 elif [ "$HOSTNAME" = oldPcHostname ]; then # TODO
   xrandr --output DP-0 --off --output DP-1 --off --output HDMI-0 --mode 2560x1440 --pos 0x460 --rotate normal --output DP-2 --off --output DP-3 --off --output DP-4 --mode 2560x1440 --pos 2560x0 --rotate left --output DP-5 --off --output None-1-1 --off
 fi

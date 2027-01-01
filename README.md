@@ -16,8 +16,8 @@ Setup based on GNU Stow, but used via install.sh script.
 `cd` into the repo, check output of `./install.sh -n`, if dry run is ok, run `./install.sh`. The script:
 
 - creates `~/.config` and `~/.claude/skills` if they're missing, so that stow links the files inside them and not the whole directories: other programs keep their own files there, which would otherwise land in this repo (for `~/.claude`: Claude Code's login and history)
-- adds `[[ -f ~/.bashrc-personal ]] && . ~/.bashrc-personal` to `~/.bashrc` if it isn't there: bash reads only `~/.bashrc` (Arco's default one had this line already)
 - runs `stow .`
+- adds `[[ -f ~/.bashrc-personal ]] && . ~/.bashrc-personal` to `~/.bashrc` if it isn't there: bash reads only `~/.bashrc` (Arco's default one had this line already)
 
 Don't run `stow .` by hand on a new machine before `./install.sh`, for the reason above. Files stow skips (this README, `install.sh`) are listed in `.stow-local-ignore`.
 
