@@ -57,7 +57,7 @@ def assign_app_group(client):
     # notes (obsidian)
     d[group_names[3]] = ['obsidian']
     # music
-    d[group_names[4]] = ['spotify']
+    d[group_names[4]] = ['spotify', 'feishin']
     # video
     d[group_names[5]] = ['vlc', 'obs', 'mpv', 'mplayer', 'lxmusic']
     # files/thunar

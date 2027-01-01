@@ -1,0 +1,9 @@
+#!/bin/bash
+# Run a playerctl command on Spotify or Feishin, whichever was active last.
+# Usage: music-player play-pause | next | previous | metadata ...
+player=$(busctl --user get-property org.mpris.MediaPlayer2.playerctld \
+  /org/mpris/MediaPlayer2 com.github.altdesktop.playerctld PlayerNames 2>/dev/null |
+  grep -oiE 'spotify|feishin' | head -n1)
+
+# without playerctld, fall back to the first one that's running
+exec playerctl --no-messages --player="${player:-spotify,Feishin}" "$@"

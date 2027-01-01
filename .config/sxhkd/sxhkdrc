@@ -25,11 +25,9 @@ super + a ; {w,c,k,p,l,s,v,d,t,a,o,t,f}
     {vivaldi-stable,codium,krita,pinta,vlc --cideo-on-top,spotify,nvim,discord,thunar,anki,obsidian,alacritty}
 
 # super + s + a/s/d
-# for spotify prev/playpause/next
+# for spotify/feishin prev/playpause/next
 super + s ; {a,s,d}
-    {dbus-send --print-reply --dest=org.mpris.MediaPlayer2.spotify /org/mpris/MediaPlayer2 org.mpris.MediaPlayer2.Player.Previous, \
-    dbus-send --print-reply --dest=org.mpris.MediaPlayer2.spotify /org/mpris/MediaPlayer2 org.mpris.MediaPlayer2.Player.PlayPause, \
-    dbus-send --print-reply --dest=org.mpris.MediaPlayer2.spotify /org/mpris/MediaPlayer2 org.mpris.MediaPlayer2.Player.Next}
+    ~/.config/qtile/scripts/music-player {previous,play-pause,next}
 
 # Rofi
 

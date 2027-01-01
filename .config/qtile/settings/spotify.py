@@ -23,7 +23,8 @@
 # OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 # SOFTWARE.
 
-from subprocess import CompletedProcess, run
+from os import path
+from subprocess import run
 from typing import List
 
 from libqtile.group import _Group
@@ -34,7 +35,10 @@ from libqtile.log_utils import logger
 
 SPOTIFY = "Spotify"
 
+from .path import qtile_path
 from .theme import colors
+
+MUSIC_PLAYER = path.join(qtile_path, "scripts", "music-player")
 
 class Spotify(base.BackgroundPoll):
     """
@@ -117,112 +121,24 @@ class Spotify(base.BackgroundPoll):
 
     def poll(self) -> str: # type: ignore
         """Poll content for the text box"""
-        vars = {
-            "icon": self.pause_icon if self.playing else self.play_icon,
-            "artist": self.artist,
-            "track": self.song_title,
-            "album": self.album,
-        }
+        fields = ["status", "markup_escape(artist)", "markup_escape(title)", "markup_escape(album)"]
+        output = self._player("metadata", "--format", "\t".join("{{" + f + "}}" for f in fields))
+        if not output:
+            return ""  # no music player is open
 
-        return self.format.format(**vars) # type: ignore
+        status, artist, track, album = output.split("\t", 3)
+        icon = self.pause_icon if status == "Playing" else self.play_icon
+        return self.format.format(icon=icon, artist=artist, track=track, album=album) # type: ignore
+
+    def _player(self, *args: str) -> str:
+        """Run a playerctl command on Spotify or Feishin, whichever was active last"""
+        return run([MUSIC_PLAYER, *args], capture_output=True, text=True).stdout.rstrip("\n")
 
     def toggle_music(self) -> None:
-        cmd = """
-        dbus-send --print-reply --dest=org.mpris.MediaPlayer2.spotify \
-        /org/mpris/MediaPlayer2 org.mpris.MediaPlayer2.Player.PlayPause
-        """
-        run(cmd, shell=True)
+        self._player("play-pause")
 
     def previous_track(self) -> None:
-        cmd = """
-        dbus-send --print-reply --dest=org.mpris.MediaPlayer2.spotify \
-        /org/mpris/MediaPlayer2 org.mpris.MediaPlayer2.Player.Previous
-        """
-        run(cmd, shell=True)
+        self._player("previous")
 
     def next_track(self) -> None:
-        cmd = """
-        dbus-send --print-reply --dest=org.mpris.MediaPlayer2.spotify \
-        /org/mpris/MediaPlayer2 org.mpris.MediaPlayer2.Player.Next
-        """
-        run(cmd, shell=True)
-
-
-    def get_proc_output(self, proc: CompletedProcess) -> str:
-        stdout = proc.stdout.decode("utf-8")
-        no_spotify = "Error" in stdout
-        return (
-            ""
-            if no_spotify
-            else stdout.rstrip()
-        )
-
-
-    @property
-    def _meta(self) -> str:
-        cmd = """dbus-send --print-reply --dest=org.mpris.MediaPlayer2.spotify \
-            /org/mpris/MediaPlayer2 \
-            org.freedesktop.DBus.Properties.Get \
-            string:'org.mpris.MediaPlayer2.Player' \
-            string:'Metadata'
-        """
-        proc = run( cmd, shell=True, capture_output=True)
-
-        output: str = proc.stdout.decode("utf-8").replace("'", "ʼ").rstrip()
-        return "" if ("org.mpris.MediaPlayer2.spotify" in output) else output
-
-    @property
-    def artist(self) -> str:
-        cmd ="""
-        dbus-send --print-reply --dest=org.mpris.MediaPlayer2.spotify \
-        /org/mpris/MediaPlayer2 \
-        org.freedesktop.DBus.Properties.Get string:'org.mpris.MediaPlayer2.Player' \
-        string:'Metadata' | grep -m1 'xesam:artist' -b2 | tail -n 1 | grep -o '\".*\"' | \
-        sed 's/\"//g' | sed -e 's/&/and/g'
-        """
-        proc: CompletedProcess = run(cmd,
-            shell=True,
-            capture_output=True,
-        )
-
-        return self.get_proc_output(proc)
-
-    @property
-    def song_title(self) -> str:
-        cmd = f"""
-        echo '{self._meta}' | grep -m1 'xesam:title' -b1 | tail -n1 | grep -o '\".*\"' | \
-        sed 's/\"//g' | sed -e 's/&/and/g'
-        """
-        proc: CompletedProcess = run(cmd,
-            shell=True,
-            capture_output=True
-        )
-
-        return self.get_proc_output(proc)
-
-    @property
-    def album(self) -> str:
-        cmd =  f"""
-        echo '{self._meta}' | grep -m1 'xesam:album' -b1 | tail -n1 | grep -o '\".*\"' | \
-        sed 's/\"//g' | sed -e 's/&/and/g'
-        """
-        proc = run(cmd,
-            shell=True,
-            capture_output=True,
-        )
-
-        return self.get_proc_output(proc)
-
-    @property
-    def playing(self) -> bool:
-        cmd = """
-        dbus-send --print-reply --dest=org.mpris.MediaPlayer2.spotify \
-        /org/mpris/MediaPlayer2 org.freedesktop.DBus.Properties.Get \
-        string:'org.mpris.MediaPlayer2.Player' string:'PlaybackStatus' | grep -o Playing
-        """
-        play = run(cmd,
-            shell=True,
-            capture_output=True,
-        ).stdout.decode("utf-8")
-
-        return play != ""
+        self._player("next")
