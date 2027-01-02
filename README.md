@@ -9,6 +9,7 @@ Setup based on GNU Stow, but used via install.sh script.
 - Screen layout is set per hostname in `.config/qtile/scripts/autostart.sh`: add a branch for the new PC there. Without one, the default layout is kept.
 - `.config/vivaldi-stable.conf` makes Vivaldi keep its passwords in KWallet 6. If Vivaldi on that PC already uses another keyring (GNOME Keyring, KWallet 5), it may lose access to saved data: check before linking the file.
 - `.Xresources` sets the cursor theme to `breeze_cursors`, which must be installed.
+- Copying from tmux and Claude Code needs `xclip` (X11): Alacritty's own clipboard access for terminal programs (`osc52`) is turned off, because programs froze when pasting while both were in use. So text copied in programs on a remote machine over SSH doesn't reach the local clipboard: select it with Shift held and press Ctrl+Shift+C instead.
 - If a file from this repo already exists in `~`, stow reports a conflict and links nothing. Move that file away and run `./install.sh` again.
 
 ## Installing
