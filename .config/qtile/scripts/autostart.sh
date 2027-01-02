@@ -65,4 +65,7 @@ bluetooth &
 # start redshift
 redshift-gtk &
 
+# start programs specific to this PC (not in this repo)
+[ -x "$HOME/.config/qtile-autostart.local.sh" ] && "$HOME/.config/qtile-autostart.local.sh" &
+
 setxkbmap -option caps:escape
